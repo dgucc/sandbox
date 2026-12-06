@@ -15,6 +15,7 @@
  * [Sort ollama list ](#sort-ollama-list)
  * [Translate text through ssh](#translate-text-through-ssh)
  * [Claude Code with Ollama](#claude-code-with-ollama)
+ * [Ollama - RAG with Page Assist](#ollama-rag-with-page-assist)
 
 ## Memo
 
