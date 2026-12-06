@@ -40,6 +40,6 @@ Restore the backup image :
 
 
 ## Activate the boot partition 
-`(ad admin) > bcdboot w:\Windows`
+`(ad admin) > bcdboot W:\Windows /s S: /f uefi`
 
 Restart > BIOS : select new HDD  
