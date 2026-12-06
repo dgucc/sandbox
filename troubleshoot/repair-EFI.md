@@ -7,13 +7,13 @@ select disk 0
 list vol           # Identify Windows and EFI partitions
 select vol 1       # Select EFI partition (100MB FAT32) 
 assign letter s    # Assign letter to format it later on
-list vol           # check v:
+list vol           # check s:
 exit
 ```
 Format corrupted EFI partition  
 
 ```cmd
-s:
+S:
 cd EFI\Microsoft\Boot   # verify it well the EFI partition
 format s: /fs:FAT32
 ```
