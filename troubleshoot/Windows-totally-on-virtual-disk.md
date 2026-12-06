@@ -26,5 +26,6 @@ or
 
 
 ## Add Boot Entry
-bcdboot V:\Windows
+
+bcdboot V:\Windows /s S: /f uefi
 
