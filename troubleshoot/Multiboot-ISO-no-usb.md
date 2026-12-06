@@ -30,5 +30,5 @@ Launch BOOTICEx64.exe :
 ## Reboot and enter Boot Menu (F12,...)
 
 Select "Multiboot ISO"  
-Select partition where reside the ISO files 
-Select the wanted ISO
+Select partition where reside the ISO files  
+Select the wanted ISO  
