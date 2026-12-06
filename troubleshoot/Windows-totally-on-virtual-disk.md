@@ -22,7 +22,7 @@ assign letter=V
 or  
 `dism /get-wiminfo /wimfile:"D:\Win10Backup.wim"`
 
-`dism /apply-image /imagefile:"D:\Win10Backup.wim" /index:6 /applydir:V:\ `
+`dism /apply-image /imagefile:"D:\Win10Backup.wim" /index:1 /applydir:V:\ `
 
 
 ## Add Boot Entry
