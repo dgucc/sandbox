@@ -11,25 +11,33 @@ During setup screen : open cmd
 
 ## Creating Partition
 
-### UEFI
 ```cmd
+# Wipe out disk
 diskpart
 list disk
 select disk 0 # number for main disk
 clean # Clearing all partitions
 convert gpt
+
+# UEFI partition
 create partition efi size=512
 list partition
 format fs=fat32 quick
 assign letter S
 list vol
------------------------
+
+# Windows Partition
+# size {61440, 81920, 102400)
 create part primary size=102400
 format fs=ntfs quick label Windows 
 assign letter W
 list vol
 exit
+
 ```
+
+
+
 Tip : Use notepad to identify drive of installation media  
 
 ## Go to install.wim directory
