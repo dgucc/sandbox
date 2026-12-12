@@ -75,6 +75,16 @@ How-to git pull over all subdirectories
 ```bash
 #!/bin/bash
 find . -type d -name .git -exec git --git-dir={} --work-tree=$PWD/{}/.. pull origin main \;
+
+# OR #
+
+for dir in $(find * -type d -name .git) ; do
+    echo "--------------------------------------------------------------\n"
+    echo "[$dir]"
+    repo_dir=$(dirname $dir)
+    git --git-dir="$dir" --work-tree="$repo_dir/.." pull origin main
+    echo "--------------------------------------------------------------\n"
+done
 ```
 
 ---
