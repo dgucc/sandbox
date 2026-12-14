@@ -6,7 +6,7 @@
 
 
 ## Prepare virtual disk : 
-```cmd
+```batch
 (as admin) > diskpart
 create vdisk file="D:\Win10Pro.vhdx" maximum=81920
 select vdisk file="D:\Win10Pro.vhdx"

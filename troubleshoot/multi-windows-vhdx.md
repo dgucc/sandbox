@@ -5,7 +5,7 @@
 Windows 11 - 24H2  
 
 Prepare a clean disk  
-```cmd
+```batch
 (as admin) > diskpart
 list disk
 select disk 0
@@ -14,25 +14,25 @@ convert gpt
 ```
 
 Create efi partition  
-```cmd
+```batch
 create partition efi size=100
 format fs=fat32 quick label "efi"
 ```
 
 Create Microsoft Reserved (MSR) partition  
-```cmd
+```batch
 create partition msr size=128
 ```
 
 Create Windows Recovery Partition  
-```cmd
+```batch
 create partition primary size=500
 set id=de94bba4-06d1-4d40-a16a-bfd50179d6ac
 format quick fs=ntfs label="Recovery"
 ```
 
 Create Windows partition  
-```cmd
+```batch
 create partition primary
 format fs=ntfs quick label "host-disk"
 assign letter c
@@ -40,7 +40,7 @@ list vol
 ```
 
 Create and attach virtual disk
-```cmd
+```batch
 create vdisk file=c:\Win11Work.vhdx maximum=81920
 select vdisk file=c:\Win11Work.vhdx
 attach vdisk
@@ -58,7 +58,7 @@ Back to Windows installation
 ## Reboot to install another Windows for Gaming  
 
 Create and attach another virtual disk
-```cmd
+```batch
 (as admin) > diskpart
 list vol
 create vdisk file=c:\Win11Gaming.vhdx maximum=81920
@@ -84,7 +84,7 @@ or by using EasyBCD
 
 
 Enlarge virtual disk
-```cmd
+```batch
 (as admin) > diskpart
 select vdisk file=D:\Win11Gaming.vhdx
 expand vdisk maximum 102400

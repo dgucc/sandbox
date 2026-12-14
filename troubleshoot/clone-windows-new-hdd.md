@@ -18,7 +18,7 @@ Choose GPT as partition style in Diaglog (for new HDD)
 
 
 ## Create EFI partition on new disk
-```
+```batch
 (as admin) > diskpart 
 list disk
 select disk 0

@@ -3,7 +3,7 @@
 (as admin) **diskpart** : manage computer’s drives (discs, partitions, volumes, or virtual hard drives).
 
 ## Delete all partition
-```cmd
+```batch
 list disk
 select disk 0 
 clean # Clearing all partitions
@@ -11,7 +11,7 @@ clean # Clearing all partitions
 
 
 ## Convert disk from MBR to GPT 
-```cmd
+```batch
 list disk
 select disk 0 # number for main disk
 convert gpt
@@ -21,7 +21,7 @@ convert gpt
 
 delete partition **override**  
 
-```cmd
+```batch
 (as admin) > diskpart
 > list disk
 > select disk 0 
@@ -32,7 +32,7 @@ delete partition **override**
 
 ## Create EFI partition on new disk
 
-```cmd
+```batch
 (as admin) > diskpart 
 list disk
 select disk 0
@@ -42,7 +42,7 @@ assign letter S
 ```
 
 ## Create primary partition
-```cmd
+```batch
 create part primary size=102400
 format fs=ntfs quick label Data 
 assign letter D
@@ -52,7 +52,7 @@ list vol
 
 ## Create and attach a virtual disk
 
-```cmd
+```batch
 (as admin) > diskpart
 	create vdisk file=c:\VHDX\Windows11.vhdx maximum=81920
 	select vdisk file:c:\VHDX\Windows11.vhdx
@@ -63,7 +63,7 @@ list vol
 
 ## Enlarge Virtual disk
 
-```cmd
+```batch
 (as admin) > diskpart  
 > select vdisk file=c:\VHDX\Windows11.vhdx  
 > expand vdisk maximum=81920  

@@ -11,7 +11,7 @@ During setup screen : open cmd
 
 ## Creating Partition
 
-```cmd
+```batch
 # Wipe out disk
 diskpart
 list disk

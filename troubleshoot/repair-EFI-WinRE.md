@@ -1,6 +1,6 @@
 # Repair EFI
 
-```cmd
+```batch
 (as admin) > diskpart
 list disk
 select disk 0
@@ -12,7 +12,7 @@ exit
 ```
 Format corrupted EFI partition  
 
-```cmd
+```batch
 S:
 cd EFI\Microsoft\Boot   # verify it well the EFI partition
 format s: /fs:FAT32
@@ -20,7 +20,7 @@ format s: /fs:FAT32
 
 Recreate EFI
 
-```cmd
+```batch
 c:
 bcdboot c:\windows /s s: /f UEFI
 ```
@@ -52,7 +52,7 @@ For GPT disk :
 - reagentc /info : Affiche l'état actuel de Windows RE (activé ou désactivé) ainsi que l'emplacement de l'image winre.wim.
 - reagentc /disable : Désactive l'Environnement de récupération Windows.  
 
-```cmd
+```batch
 diskpart
 create partition primary size=500
 set id=de94bba4-06d1-4d40-a16a-bfd50179d6ac
