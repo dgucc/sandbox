@@ -90,7 +90,9 @@ irm : invoke request method
 iex : invoke expression  
 
 ### Disable password expiration
-`(as admin) > wmic UserAccount Set PasswordExpires=False`
+`(as admin) > wmic UserAccount Set PasswordExpires=False`  
+or
+`PS > Get-LocalUser | Set-LocalUser -PasswordNeverExpires $true`  
 
 ### Disable hibernation
 `(as admin) > powercfg /h off`    
