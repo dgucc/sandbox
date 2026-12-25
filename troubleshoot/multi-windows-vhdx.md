@@ -95,4 +95,17 @@ extend
 exit
 ```
 
+Change disk signature of vhdx to avoid conflict  
+```batch
+PS > [guid]::NewGuid()
+cc23b318-156e-473f-aa6e-517bf091a0f0
+```
 
+```batch
+(as admin) > diskpart
+select vdisk file=D:\Win11Gaming.vhdx
+attach vdisk
+uniqueid disk id=cc23b318-156e-473f-aa6e-517bf091a0f0
+detach vdisk
+exit
+```
