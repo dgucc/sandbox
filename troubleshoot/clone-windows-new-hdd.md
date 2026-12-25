@@ -43,3 +43,21 @@ Restore the backup image :
 `(ad admin) > bcdboot W:\Windows /s S: /f uefi`
 
 Restart > BIOS : select new HDD  
+
+
+
+## (To Test) try to fix conflicting disk signature
+
+Change disk signature when trying to multiboot a cloned disk  
+```batch
+PS > [guid]::NewGuid()
+cc23b318-156e-473f-aa6e-517bf091a0f0
+```
+
+```batch
+(as admin) > diskpart
+list disk 
+select disk x
+uniqueid disk id=cc23b318-156e-473f-aa6e-517bf091a0f0
+exit
+```
